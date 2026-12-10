@@ -112,3 +112,10 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .conflict legend { padding: 0 4px; font-weight: 500; }
 .radio { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* update pill */
+.update-pill { height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; }
+.update-pill:hover { background: var(--accent); color: #fff; }
+.update-pill.busy { cursor: default; background: transparent; color: var(--accent); }
+.update-pill.failed { border-color: #D97706; color: #D97706; }
+.update-pill.failed:hover { background: #D97706; color: #fff; }

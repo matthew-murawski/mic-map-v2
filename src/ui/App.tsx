@@ -7,6 +7,7 @@ import { formatDayLabel, type Day } from "../domain/day";
 import { roomExtent } from "../domain/layout";
 import { ALL_MIC_LABELS, WIRED_MIC_LABELS, type CubeId, type DoorSide, type MicLabel, type WiredMicLabel } from "../domain/model";
 import { Icon } from "./Icon";
+import { UpdatePill } from "./Updater";
 import { AnimalCard, EmptyRooms, ImportDialog, LayoutBar, RoomMenu, SaveIndicator, WiredCard } from "./parts";
 import { MapSvg, type Mode, type Selection } from "./MapSvg";
 
@@ -356,6 +357,7 @@ export function App() {
         )}
 
         <div className="topbar-side right">
+          <UpdatePill beforeInstall={m.finishSaving} />
           {m.day ? (
             <>
               <div className="segmented" role="group" aria-label="Mode">

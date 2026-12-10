@@ -42,7 +42,18 @@ Room menu (top left) › **Import old data**, then choose the old `mic-map/data`
 
 Download the installer from the latest [release](../../releases) or from the **Build** workflow's artifacts, and run it. It installs for the current user (no admin rights needed) and puts a Mic Map icon on the desktop. Windows 10 and 11 already include the WebView2 runtime the app uses; if a machine lacks it, the installer downloads it.
 
-To publish a release: push a tag such as `v2.0.0`. The workflow builds the installer on Windows and attaches it to a GitHub release.
+### Updates
+
+Installed copies check GitHub for a newer release when they open (and every six hours while open). When one exists, a small **Update to x.y.z** button appears in the top bar. Clicking it saves the day, installs the update and restarts Mic Map. Nobody has to download anything.
+
+To publish an update:
+
+```
+npm version patch        # or minor / major: bumps package.json and makes a v2.0.1 tag
+git push --follow-tags
+```
+
+The version lives only in `package.json` (`tauri.conf.json` reads it from there). The tag build makes a GitHub release with the installer and `latest.json`, signed with the `TAURI_SIGNING_PRIVATE_KEY` repository secret. The public half of that key is in `tauri.conf.json`. Keep a copy of the private key somewhere safe: if it is lost, installed copies can no longer update and each machine needs a manual reinstall with a new key.
 
 ## Developing
 
