@@ -49,7 +49,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlBOTM2ODIxQTU4QzZGNkMKUldSc2I0eWxJV2lUbXJJVmx1dVNWemRwd1pHY29COWliYXBUcDhObHY4a3hsVjhtYVRud2RPSncK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERBNUNCQTg3OThDNDUzNTgKUldSWVU4U1loN3BjMm1OT2xBYXpnV0duUG8xdG40ZkF5SU9RYUJ1Z3QwbXBPVzhGdFhDN0dOZXIK",
       "endpoints": [
         "https://github.com/matthew-murawski/mic-map-v2/releases/latest/download/latest.json"
       ],
