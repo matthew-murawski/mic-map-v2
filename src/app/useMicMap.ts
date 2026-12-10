@@ -40,6 +40,25 @@ export function useMicMap() {
 
   // ----- saving -----
 
+  // The map image and the master CSV are slower, so they follow a moment after the day itself.
+  const slowJob = useRef<{ room: string; date: string; day: Day } | null>(null);
+
+  const writeSlow = useCallback(async () => {
+    const job = slowJob.current;
+    if (!job || !store) return;
+    slowJob.current = null;
+    try {
+      await store.writeDayImage(job.room, job.date, await renderDayPng(job.day, job.room, job.date));
+    } catch (error) {
+      setSave({ kind: "error", message: `Saved, but the map image failed: ${messageOf(error)}` });
+    }
+    try {
+      await store.writeMaster();
+    } catch (error) {
+      setSave({ kind: "error", message: `Saved, but ${"master_mic_map.csv"} could not be updated. Is it open in Excel? (${messageOf(error)})` });
+    }
+  }, [store]);
+
   const flush = useCallback(async () => {
     const job = pending.current;
     if (!job || !store) return;
@@ -52,20 +71,19 @@ export function useMicMap() {
       setSave({ kind: "error", message: `Could not save: ${messageOf(error)}` });
       return;
     }
+    slowJob.current = job;
     window.clearTimeout(timers.current.slow);
-    timers.current.slow = window.setTimeout(async () => {
-      try {
-        await store.writeDayImage(job.room, job.date, await renderDayPng(job.day, job.room, job.date));
-      } catch (error) {
-        setSave({ kind: "error", message: `Saved, but the map image failed: ${messageOf(error)}` });
-      }
-      try {
-        await store.writeMaster();
-      } catch (error) {
-        setSave({ kind: "error", message: `Saved, but ${"master_mic_map.csv"} could not be updated. Is it open in Excel? (${messageOf(error)})` });
-      }
-    }, 1200);
-  }, [store]);
+    timers.current.slow = window.setTimeout(() => void writeSlow(), 1200);
+  }, [store, writeSlow]);
+
+  /** Writes everything still waiting (day, image, master) right now, e.g. before the app restarts to update. */
+  const finishSaving = useCallback(async () => {
+    window.clearTimeout(timers.current.day);
+    window.clearTimeout(timers.current.slow);
+    await flush();
+    window.clearTimeout(timers.current.slow);
+    await writeSlow();
+  }, [flush, writeSlow]);
 
   const scheduleSave = useCallback(
     (forRoom: string, forDate: string, next: Day, immediate = false) => {
@@ -288,7 +306,8 @@ export function useMicMap() {
     undo,
     redo,
     openFolder,
-    refreshRooms
+    refreshRooms,
+    finishSaving
   };
 }
 

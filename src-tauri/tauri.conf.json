@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Mic Map",
-  "version": "2.0.0",
+  "version": "../package.json",
   "identifier": "org.colony.micmap",
   "build": {
     "frontendDist": "../dist",
@@ -28,13 +28,33 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
     "shortDescription": "Colony mic map",
     "windows": {
       "nsis": {
         "installMode": "currentUser",
         "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlBOTM2ODIxQTU4QzZGNkMKUldSc2I0eWxJV2lUbXJJVmx1dVNWemRwd1pHY29COWliYXBUcDhObHY4a3hsVjhtYVRud2RPSncK",
+      "endpoints": [
+        "https://github.com/matthew-murawski/mic-map-v2/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
       }
     }
   }
