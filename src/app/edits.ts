@@ -1,6 +1,6 @@
 import type { Day } from "../domain/day";
 import { CUBE_SIZE_IN, makeCubeId, parseCubeId } from "../domain/geometry";
-import { addNotch, cleanOutline, moveWall, rectInsideOutline, type RectIn } from "../domain/layout";
+import { addNotch, cleanOutline, facingHalves, moveWall, rectInsideOutline, sideNeighbors, type RectIn } from "../domain/layout";
 import {
   MAX_MICS_PER_CUBE,
   MAX_MICS_PER_DOOR_SIDE,
@@ -106,6 +106,60 @@ export function removeCubeFromGroup(day: Day, groupId: string, cube: CubeId): Da
   const groups = day.animal_config.groups
     .map((g) => (g.id === groupId ? { ...g, cubes: g.cubes.filter((c) => c !== cube) } : g))
     .filter((g) => g.cubes.length > 0);
+  return withGroups(day, groups);
+}
+
+// ----- L-shaped groups: a group can reach into one half of the cage beside it -----
+
+export interface JoinOption {
+  cube: CubeId;
+  cageId: string;
+  level: "top" | "bottom";
+  side: "left" | "right";
+  /** Names of a group that lives only in that half; they move into this group when joined. */
+  occupants: string[];
+}
+
+/** Halves of side-by-side cages that this group could reach into. */
+export function joinOptions(day: Day, groupId: string): JoinOption[] {
+  const group = day.animal_config.groups.find((g) => g.id === groupId);
+  if (!group) return [];
+  const myCages = new Set(group.cubes.map((c) => parseCubeId(c).cage_id));
+  const options: JoinOption[] = [];
+  for (const cageId of myCages) {
+    for (const { cage, side } of sideNeighbors(day.room, cageId)) {
+      if (myCages.has(cage.id)) continue;
+      // The neighbor sits on `side` of us, so its halves facing us are on its other side.
+      for (const half of facingHalves(cage, side === "right" ? "left" : "right")) {
+        if (group.cubes.includes(half.cube) || options.some((o) => o.cube === half.cube)) continue;
+        const owner = groupOfCube(day, half.cube);
+        const occupants = owner && owner.cubes.length === 1 ? owner.monkeys.filter((n) => n.trim()) : [];
+        options.push({ cube: half.cube, cageId: cage.id, level: half.level, side, occupants });
+      }
+    }
+  }
+  return options;
+}
+
+/** Joins a neighboring half into the group. Animals already listed there join the group too. */
+export function joinCube(day: Day, groupId: string, cube: CubeId): Day | null {
+  if (!joinOptions(day, groupId).some((o) => o.cube === cube)) return null;
+  const owner = groupOfCube(day, cube);
+  let groups = day.animal_config.groups;
+  let moved: string[] = [];
+  if (owner && owner.id !== groupId) {
+    if (owner.cubes.length === 1) {
+      moved = owner.monkeys.filter((n) => n.trim());
+      groups = groups.filter((g) => g.id !== owner.id);
+    } else {
+      groups = removeCubes(groups, [cube]); // that group keeps its animals in its other cubes
+    }
+  }
+  groups = groups.map((g) => {
+    if (g.id !== groupId) return g;
+    const names = [...g.monkeys.filter((n) => n.trim()), ...moved];
+    return { ...g, cubes: [...g.cubes, cube], monkeys: names.length ? names : g.monkeys, type: groupType(names.length ? names : g.monkeys) };
+  });
   return withGroups(day, groups);
 }
 

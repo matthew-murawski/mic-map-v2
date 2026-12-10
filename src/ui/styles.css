@@ -130,3 +130,9 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .copy-actions { display: flex; justify-content: flex-end; gap: 6px; padding: 8px 4px 2px; }
 .primary.small { height: 30px; padding: 0 14px; }
 .primary:disabled { opacity: 0.4; }
+
+/* connected (L-shaped) cages */
+.join { margin-top: 10px; padding-top: 8px; border-top: 1px solid #f0f0ee; display: flex; flex-direction: column; gap: 2px; }
+.join-title { color: var(--muted); font-size: 12px; padding: 0 8px 4px; }
+.join-row { display: flex; justify-content: space-between; align-items: center; padding-left: 8px; }
+.join-add { align-self: flex-start; }

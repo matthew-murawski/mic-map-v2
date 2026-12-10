@@ -39,7 +39,7 @@ export const MapSvg = forwardRef<SVGSVGElement, MapSvgProps>(function MapSvg(
   { day, mode, selection = null, groupCubes = [], title, width, height },
   ref
 ) {
-  const { cages, chips, doors } = layoutDay(day);
+  const { cages, chips, doors, bridges } = layoutDay(day);
   const extent = roomExtent(day.room);
   const top = title ? PAD_IN + 8 : PAD_IN;
   const viewBox = `${-PAD_IN} ${-top} ${extent.w + PAD_IN * 2} ${extent.h + top + PAD_IN}`;
@@ -207,6 +207,21 @@ export const MapSvg = forwardRef<SVGSVGElement, MapSvgProps>(function MapSvg(
           </g>
         );
       })}
+
+      {!layout
+        ? bridges.map((b, i) => {
+            const fill = groupColor(b.group.id, groupIndex.get(b.group.id) ?? 0);
+            const highlighted = mode === "animals" && b.group.cubes.some((c) => groupCubes.includes(c));
+            const { x, y, w, h } = b.rect;
+            return (
+              <g key={`bridge-${i}`} pointerEvents="none">
+                <rect x={x} y={y} width={w} height={h} fill={fill} />
+                <line x1={x} y1={y} x2={x + w} y2={y} stroke={highlighted ? ACCENT : "rgba(24,24,27,.16)"} strokeWidth={highlighted ? 0.8 : 0.35} />
+                <line x1={x} y1={y + h} x2={x + w} y2={y + h} stroke={highlighted ? ACCENT : "rgba(24,24,27,.16)"} strokeWidth={highlighted ? 0.8 : 0.35} />
+              </g>
+            );
+          })
+        : null}
 
       {mode !== "layout"
         ? day.mic_config.wired_mics.map((w) => {
