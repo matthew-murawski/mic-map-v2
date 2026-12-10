@@ -40,7 +40,7 @@ Room menu (top left) › **Import old data**, then choose the old `mic-map/data`
 
 ## Installing
 
-Download the installer from the latest [release](https://github.com/matthew-murawski/mic-map-releases/releases/latest) or from the **Build** workflow's artifacts, and run it. It installs for the current user (no admin rights needed) and puts a Mic Map icon on the desktop. Windows 10 and 11 already include the WebView2 runtime the app uses; if a machine lacks it, the installer downloads it.
+Download the installer from the latest [release](../../releases) or from the **Build** workflow's artifacts, and run it. It installs for the current user (no admin rights needed) and puts a Mic Map icon on the desktop. Windows 10 and 11 already include the WebView2 runtime the app uses; if a machine lacks it, the installer downloads it.
 
 ### Updates
 
@@ -53,7 +53,7 @@ npm version patch        # or minor / major: bumps package.json and makes a v2.0
 git push --follow-tags
 ```
 
-The version lives only in `package.json` (`tauri.conf.json` reads it from there). The tag build publishes a release with the installer and `latest.json` in the public [mic-map-releases](https://github.com/matthew-murawski/mic-map-releases) repo (this repo is private, and installed apps download updates without signing in). It needs two repository secrets: `TAURI_SIGNING_PRIVATE_KEY`, which signs the update, and `RELEASES_TOKEN`, a fine-grained token with Contents: read and write on mic-map-releases. The public half of that key is in `tauri.conf.json`. Keep a copy of the private key somewhere safe: if it is lost, installed copies can no longer update and each machine needs a manual reinstall with a new key.
+The version lives only in `package.json` (`tauri.conf.json` reads it from there). The tag build makes a GitHub release with the installer and `latest.json`, signed with the `TAURI_SIGNING_PRIVATE_KEY` repository secret. The public half of that key is in `tauri.conf.json`. Keep a copy of the private key somewhere safe: if it is lost, installed copies can no longer update and each machine needs a manual reinstall with a new key.
 
 ## Developing
 
