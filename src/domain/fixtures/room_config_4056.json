@@ -1,0 +1,86 @@
+{
+  "name": "4056",
+  "width_in": 270,
+  "depth_in": 105,
+  "grid_in": 15,
+  "cages": [
+    {
+      "id": "cage_1",
+      "x_in": 15,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_2",
+      "x_in": 15,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_3",
+      "x_in": 45,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_4",
+      "x_in": 45,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_5",
+      "x_in": 75,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_6",
+      "x_in": 75,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_7",
+      "x_in": 135,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_8",
+      "x_in": 135,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_9",
+      "x_in": 180,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_10",
+      "x_in": 225,
+      "y_in": 0,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_11",
+      "x_in": 165,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_12",
+      "x_in": 195,
+      "y_in": 75,
+      "orientation_deg": 0
+    },
+    {
+      "id": "cage_13",
+      "x_in": 225,
+      "y_in": 75,
+      "orientation_deg": 0
+    }
+  ]
+}
