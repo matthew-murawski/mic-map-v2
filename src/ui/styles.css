@@ -119,3 +119,14 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .update-pill.busy { cursor: default; background: transparent; color: var(--accent); }
 .update-pill.failed { border-color: #D97706; color: #D97706; }
 .update-pill.failed:hover { background: #D97706; color: #fff; }
+
+/* copy from another day */
+.popover.copy { width: 280px; }
+.copy-days { max-height: 240px; overflow-y: auto; }
+.menu-item.active { background: #f4f4f2; font-weight: 500; }
+.check-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; cursor: pointer; }
+.check-row .muted { margin-left: auto; font-size: 12px; }
+.copy-error { padding: 4px 8px; color: var(--danger); font-size: 12px; }
+.copy-actions { display: flex; justify-content: flex-end; gap: 6px; padding: 8px 4px 2px; }
+.primary.small { height: 30px; padding: 0 14px; }
+.primary:disabled { opacity: 0.4; }

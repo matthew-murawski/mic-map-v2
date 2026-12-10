@@ -166,3 +166,38 @@ describe("map layout", () => {
     assert.deepEqual(wrapLabel("Sherrington · Marmalade", 28, 2.7), ["Sherrington ·", "Marmalade"]);
   });
 });
+
+describe("copy from another day", () => {
+  it("copies animals and mics, keeps this day's layout, and drops what points at missing cages", () => {
+    const source = fixtureDay();
+    const target = emptyDay(source.room.name, "2026-12-10");
+    // Give the target only the source's first cage.
+    const first = source.room.cages[0];
+    const withCage = { ...target, room: { ...target.room, ...source.room, cages: [first], doors: [] } };
+    const { day, dropped } = edits.copyFromDay(withCage, source, { layout: false, animals: true, mics: true });
+    assert.deepEqual(day.room.cages.map((c) => c.id), [first.id]);
+    for (const g of day.animal_config.groups) for (const cube of g.cubes) assert.ok(cube.startsWith(`${first.id}_`));
+    for (const a of day.mic_config.assignments) assert.ok("cube" in a && a.cube!.startsWith(`${first.id}_`));
+    assert.ok(dropped > 0);
+    assert.deepEqual(day.mic_config.wired_mics, source.mic_config.wired_mics);
+    assert.equal(day.date, "2026-12-10");
+  });
+
+  it("copies everything when asked, and is identical to the source apart from the date", () => {
+    const source = fixtureDay();
+    const target = emptyDay(source.room.name, "2026-12-10");
+    const { day, dropped } = edits.copyFromDay(target, source, { layout: true, animals: true, mics: true });
+    assert.equal(dropped, 0);
+    assert.deepEqual(day.room, source.room);
+    assert.deepEqual(day.animal_config.groups, source.animal_config.groups);
+    assert.deepEqual(day.mic_config.assignments, source.mic_config.assignments);
+  });
+
+  it("copying only mics leaves the animals alone", () => {
+    const source = fixtureDay();
+    const target = edits.copyFromDay(emptyDay(source.room.name, "2026-12-10"), source, { layout: true, animals: false, mics: false }).day;
+    const { day } = edits.copyFromDay(target, source, { layout: false, animals: false, mics: true });
+    assert.deepEqual(day.animal_config.groups, []);
+    assert.equal(day.mic_config.assignments.length, source.mic_config.assignments.length);
+  });
+});

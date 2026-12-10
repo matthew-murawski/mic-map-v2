@@ -8,7 +8,7 @@ import { roomExtent } from "../domain/layout";
 import { ALL_MIC_LABELS, WIRED_MIC_LABELS, type CubeId, type DoorSide, type MicLabel, type WiredMicLabel } from "../domain/model";
 import { Icon } from "./Icon";
 import { UpdatePill } from "./Updater";
-import { AnimalCard, EmptyRooms, ImportDialog, LayoutBar, RoomMenu, SaveIndicator, WiredCard } from "./parts";
+import { AnimalCard, CopyFromDay, EmptyRooms, ImportDialog, LayoutBar, RoomMenu, SaveIndicator, WiredCard } from "./parts";
 import { MapSvg, type Mode, type Selection } from "./MapSvg";
 
 type Drag = {
@@ -30,7 +30,7 @@ export function App() {
   const [armed, setArmed] = useState<string | null>(null);
   const [ghost, setGhost] = useState<{ x: number; y: number; label: string; kind: string } | null>(null);
   const [preview, setPreview] = useState<Day | null>(null);
-  const [menu, setMenu] = useState<"room" | "folder" | null>(null);
+  const [menu, setMenu] = useState<"room" | "folder" | "copy" | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [importPlan, setImportPlan] = useState<ImportPlan | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -377,6 +377,41 @@ export function App() {
                 ))}
               </div>
               <SaveIndicator save={m.save} locked={m.locked} />
+              <div className="popover-anchor">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Copy from another day"
+                  title={m.locked ? "Unlock this day to copy into it" : "Copy from another day"}
+                  disabled={m.locked}
+                  onClick={() => setMenu(menu === "copy" ? null : "copy")}
+                >
+                  <Icon name="copy" />
+                </button>
+                {menu === "copy" && m.store ? (
+                  <CopyFromDay
+                    days={m.days}
+                    current={m.date}
+                    load={(iso) => m.store!.readDay(m.room, iso)}
+                    onClose={() => setMenu(null)}
+                    onCopy={(source, parts, fromIso) => {
+                      if (!m.day) return;
+                      const { day: next, dropped } = edits.copyFromDay(m.day, source, parts);
+                      if (m.commit(next)) {
+                        setSelection(null);
+                        const what = [parts.animals && "animals", parts.mics && "mics", parts.layout && "layout"].filter(Boolean) as string[];
+                        const list = what.length > 1 ? `${what.slice(0, -1).join(", ")} and ${what[what.length - 1]}` : what[0];
+                        say(
+                          `Copied ${list} from ${formatDayLabel(fromIso).replace(/, \d{4}$/, "")}.` +
+                            (dropped ? ` ${dropped} item${dropped === 1 ? "" : "s"} pointed at cages or doors this day doesn't have and were left out.` : "") +
+                            " Ctrl+Z undoes it."
+                        );
+                      }
+                      setMenu(null);
+                    }}
+                  />
+                ) : null}
+              </div>
               <div className="popover-anchor">
                 <button type="button" className="icon-btn" aria-label="Day folder" onClick={() => setMenu(menu === "folder" ? null : "folder")}>
                   <Icon name="folder" />

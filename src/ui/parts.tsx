@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { SaveState } from "../app/useMicMap";
 import * as edits from "../app/edits";
 import type { ImportPlan } from "../app/importLegacy";
-import type { Day } from "../domain/day";
+import { formatDayLabel, type Day } from "../domain/day";
 import { roomExtent } from "../domain/layout";
 import { isParabolicMicLabel, type CubeId, type WiredMicElevation, type WiredMicOrientation } from "../domain/model";
 import { Icon } from "./Icon";
@@ -434,6 +434,85 @@ export function ImportDialog({ plan, onCancel, onRun }: { plan: ImportPlan; onCa
             Import
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Copies animals, mics and/or the layout from another day onto the open day. */
+export function CopyFromDay(props: {
+  days: string[];
+  current: string;
+  load: (iso: string) => Promise<Day | null>;
+  onCopy: (source: Day, parts: edits.CopyParts, fromIso: string) => void;
+  onClose: () => void;
+}) {
+  const choices = props.days.filter((d) => d !== props.current).sort().reverse();
+  const [from, setFrom] = useState<string>(choices.find((d) => d < props.current) ?? choices[0] ?? "");
+  const [source, setSource] = useState<Day | null>(null);
+  const [parts, setParts] = useState<edits.CopyParts>({ layout: false, animals: true, mics: true });
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    setSource(null);
+    setError("");
+    if (!from) return;
+    props
+      .load(from)
+      .then((d) => live && (d ? setSource(d) : setError("That day has no map.")))
+      .catch((e) => live && setError(e instanceof Error ? e.message : String(e)));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [from]);
+
+  if (choices.length === 0) {
+    return (
+      <div className="popover copy">
+        <div className="popover-title">No other days saved yet.</div>
+      </div>
+    );
+  }
+
+  const animalCount = source ? source.animal_config.groups.reduce((n, g) => n + g.monkeys.filter((m) => m.trim()).length, 0) : 0;
+  const micCount = source ? source.mic_config.assignments.length + source.mic_config.wired_mics.length : 0;
+  const nothing = !parts.layout && !parts.animals && !parts.mics;
+  const toggle = (key: keyof edits.CopyParts) => setParts((p) => ({ ...p, [key]: !p[key] }));
+
+  return (
+    <div className="popover copy" onPointerDown={(e) => e.stopPropagation()}>
+      <div className="popover-title">Copy from another day</div>
+      <div className="copy-days">
+        {choices.map((d) => (
+          <button key={d} type="button" className={`menu-item ${d === from ? "active" : ""}`} onClick={() => setFrom(d)}>
+            <span>{formatDayLabel(d)}</span>
+            {d === from ? <Icon name="check" size={14} /> : null}
+          </button>
+        ))}
+      </div>
+      <div className="sep" />
+      <label className="check-row">
+        <input type="checkbox" checked={parts.animals} onChange={() => toggle("animals")} />
+        Animals <span className="muted">{source ? animalCount : ""}</span>
+      </label>
+      <label className="check-row">
+        <input type="checkbox" checked={parts.mics} onChange={() => toggle("mics")} />
+        Mics <span className="muted">{source ? micCount : ""}</span>
+      </label>
+      <label className="check-row">
+        <input type="checkbox" checked={parts.layout} onChange={() => toggle("layout")} />
+        Room layout <span className="muted">cages, doors, walls</span>
+      </label>
+      {error ? <div className="copy-error">{error}</div> : null}
+      <div className="copy-actions">
+        <button type="button" className="link-btn" onClick={props.onClose}>
+          Cancel
+        </button>
+        <button type="button" className="primary small" disabled={!source || nothing} onClick={() => source && props.onCopy(source, parts, from)}>
+          Copy
+        </button>
       </div>
     </div>
   );
