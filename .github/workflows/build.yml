@@ -41,23 +41,33 @@ jobs:
         shell: bash
         env:
           KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           if [ -z "$KEY" ]; then
             echo "::error::Add the TAURI_SIGNING_PRIVATE_KEY repository secret before tagging a release, or installed apps cannot update."
             exit 1
           fi
+          if [ -z "$RELEASES_TOKEN" ]; then
+            echo "::error::Add the RELEASES_TOKEN repository secret (a token that can write to mic-map-releases) before tagging a release."
+            exit 1
+          fi
       - name: Build installer
         uses: tauri-apps/tauri-action@v0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Releases go to the public mic-map-releases repo (this repo is private, and installed apps
+          # download updates without signing in), so tag builds use a token that can write there.
+          GITHUB_TOKEN: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
           # Signs the update so installed copies can trust it. Without the secret (e.g. pull requests from
           # a fork), the build skips the update files and still makes an installer.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
           args: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY == '' && '--config src-tauri/tauri.unsigned.conf.json' || '' }}
-          # On a v* tag, also publish a GitHub release with the installer and latest.json, which installed
-          # copies check for updates.
+          # On a v* tag, also publish a release in mic-map-releases with the installer and latest.json,
+          # which installed copies check for updates.
+          owner: matthew-murawski
+          repo: mic-map-releases
+          releaseCommitish: main
           tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
           releaseName: Mic Map ${{ github.ref_name }}
           releaseDraft: false
