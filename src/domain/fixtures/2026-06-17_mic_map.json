@@ -1,0 +1,478 @@
+{
+  "format": "colony-mic-map-bundle",
+  "version": 3,
+  "room": {
+    "name": "4055",
+    "width_in": 375,
+    "depth_in": 105,
+    "grid_in": 15,
+    "cages": [
+      {
+        "id": "cage_1",
+        "x_in": 0,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_2",
+        "x_in": 60,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_3",
+        "x_in": 30,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_4",
+        "x_in": 60,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_5",
+        "x_in": 90,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_6",
+        "x_in": 120,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_7",
+        "x_in": 150,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_8",
+        "x_in": 180,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_9",
+        "x_in": 90,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_10",
+        "x_in": 120,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_11",
+        "x_in": 150,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_12",
+        "x_in": 180,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_13",
+        "x_in": 210,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_14",
+        "x_in": 240,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_15",
+        "x_in": 270,
+        "y_in": 0,
+        "orientation_deg": 0
+      }
+    ]
+  },
+  "animal_config": {
+    "name": "6-17-26",
+    "room": "4055",
+    "groups": [
+      {
+        "id": "group_1",
+        "type": "pair",
+        "monkeys": [
+          "Abu",
+          "Humbug"
+        ],
+        "cubes": [
+          "cage_1_top"
+        ]
+      },
+      {
+        "id": "group_2",
+        "type": "single",
+        "monkeys": [
+          "Mr. Darcy"
+        ],
+        "cubes": [
+          "cage_3_top"
+        ]
+      },
+      {
+        "id": "group_3",
+        "type": "pair",
+        "monkeys": [
+          "Pringle",
+          "Tournier"
+        ],
+        "cubes": [
+          "cage_3_bottom"
+        ]
+      },
+      {
+        "id": "group_4",
+        "type": "pair",
+        "monkeys": [
+          "Ernie",
+          "Blanche"
+        ],
+        "cubes": [
+          "cage_4_top"
+        ]
+      },
+      {
+        "id": "group_5",
+        "type": "family",
+        "monkeys": [
+          "Cynder",
+          "Ron",
+          "Chiquitita"
+        ],
+        "cubes": [
+          "cage_5_top",
+          "cage_5_bottom"
+        ]
+      },
+      {
+        "id": "group_6",
+        "type": "family",
+        "monkeys": [
+          "Atticus",
+          "Hermione",
+          "Praline"
+        ],
+        "cubes": [
+          "cage_6_top",
+          "cage_6_bottom"
+        ]
+      },
+      {
+        "id": "group_7",
+        "type": "single",
+        "monkeys": [
+          "Eirene"
+        ],
+        "cubes": [
+          "cage_7_top"
+        ]
+      },
+      {
+        "id": "group_8",
+        "type": "pair",
+        "monkeys": [
+          "Sherrington",
+          "Marmalade"
+        ],
+        "cubes": [
+          "cage_7_bottom"
+        ]
+      },
+      {
+        "id": "group_9",
+        "type": "pair",
+        "monkeys": [
+          "Marcel",
+          "Inazuma"
+        ],
+        "cubes": [
+          "cage_8_top"
+        ]
+      },
+      {
+        "id": "group_10",
+        "type": "pair",
+        "monkeys": [
+          "Nikki",
+          "RicFlair"
+        ],
+        "cubes": [
+          "cage_8_bottom"
+        ]
+      },
+      {
+        "id": "group_11",
+        "type": "family",
+        "monkeys": [
+          "Dorothy",
+          "Leonardo",
+          "Palaver",
+          "Orochi"
+        ],
+        "cubes": [
+          "cage_2_top",
+          "cage_2_bottom"
+        ]
+      },
+      {
+        "id": "group_12",
+        "type": "family",
+        "monkeys": [
+          "Ginny",
+          "Charmander",
+          "Stewart",
+          "Yareli"
+        ],
+        "cubes": [
+          "cage_9_top",
+          "cage_9_bottom"
+        ]
+      },
+      {
+        "id": "group_13",
+        "type": "single",
+        "monkeys": [
+          "Catelyn"
+        ],
+        "cubes": [
+          "cage_10_top"
+        ]
+      },
+      {
+        "id": "group_14",
+        "type": "pair",
+        "monkeys": [
+          "Elara",
+          "Scooter"
+        ],
+        "cubes": [
+          "cage_11_top"
+        ]
+      },
+      {
+        "id": "group_15",
+        "type": "single",
+        "monkeys": [
+          "Laszlo"
+        ],
+        "cubes": [
+          "cage_11_bottom"
+        ]
+      },
+      {
+        "id": "group_16",
+        "type": "family",
+        "monkeys": [
+          "Leona",
+          "Jessica",
+          "Ritters"
+        ],
+        "cubes": [
+          "cage_12_bottom",
+          "cage_12_top"
+        ]
+      },
+      {
+        "id": "group_17",
+        "type": "pair",
+        "monkeys": [
+          "Atlas",
+          "Jem"
+        ],
+        "cubes": [
+          "cage_13_top"
+        ]
+      },
+      {
+        "id": "group_18",
+        "type": "single",
+        "monkeys": [
+          "Zeus"
+        ],
+        "cubes": [
+          "cage_14_top"
+        ]
+      },
+      {
+        "id": "group_19",
+        "type": "family",
+        "monkeys": [
+          "Andarna",
+          "Remy",
+          "Artemis",
+          "Dr. Zaius"
+        ],
+        "cubes": [
+          "cage_15_bottom",
+          "cage_15_top"
+        ]
+      }
+    ],
+    "merged_cages": [
+      {
+        "id": "merged_cage_1",
+        "cubes": [
+          "cage_5_top",
+          "cage_5_bottom"
+        ]
+      },
+      {
+        "id": "merged_cage_2",
+        "cubes": [
+          "cage_6_top",
+          "cage_6_bottom"
+        ]
+      },
+      {
+        "id": "merged_cage_3",
+        "cubes": [
+          "cage_2_top",
+          "cage_2_bottom"
+        ]
+      },
+      {
+        "id": "merged_cage_4",
+        "cubes": [
+          "cage_9_top",
+          "cage_9_bottom"
+        ]
+      },
+      {
+        "id": "merged_cage_5",
+        "cubes": [
+          "cage_12_bottom",
+          "cage_12_top"
+        ]
+      },
+      {
+        "id": "merged_cage_6",
+        "cubes": [
+          "cage_15_bottom",
+          "cage_15_top"
+        ]
+      }
+    ]
+  },
+  "mic_config": {
+    "name": "2026-06-17",
+    "room": "4055",
+    "animal_config": "6-17-26",
+    "assignments": [
+      {
+        "mic": "LK-1A",
+        "cube": "cage_1_top"
+      },
+      {
+        "mic": "LK-1B",
+        "cube": "cage_3_top"
+      },
+      {
+        "mic": "LK-2A",
+        "cube": "cage_3_bottom"
+      },
+      {
+        "mic": "LK-2B",
+        "cube": "cage_4_top"
+      },
+      {
+        "mic": "LK-3A",
+        "cube": "cage_5_top"
+      },
+      {
+        "mic": "LK-3B",
+        "cube": "cage_5_bottom"
+      },
+      {
+        "mic": "LK-4A",
+        "cube": "cage_6_top"
+      },
+      {
+        "mic": "LK-4B",
+        "cube": "cage_6_bottom"
+      },
+      {
+        "mic": "LK-5A",
+        "cube": "cage_7_top"
+      },
+      {
+        "mic": "LK-5B",
+        "cube": "cage_7_bottom"
+      },
+      {
+        "mic": "LK-6A",
+        "cube": "cage_8_top"
+      },
+      {
+        "mic": "LK-6B",
+        "cube": "cage_8_bottom"
+      },
+      {
+        "mic": "LK-7A",
+        "cube": "cage_2_top"
+      },
+      {
+        "mic": "LK-7B",
+        "cube": "cage_2_bottom"
+      },
+      {
+        "mic": "LK-8A",
+        "cube": "cage_9_top"
+      },
+      {
+        "mic": "LK-8B",
+        "cube": "cage_9_bottom"
+      },
+      {
+        "mic": "LK-9A",
+        "cube": "cage_10_top"
+      },
+      {
+        "mic": "LK-9B",
+        "cube": "cage_11_top"
+      },
+      {
+        "mic": "LK-10A",
+        "cube": "cage_11_bottom"
+      },
+      {
+        "mic": "LK-10B",
+        "cube": "cage_12_top"
+      },
+      {
+        "mic": "LK-11A",
+        "cube": "cage_12_bottom"
+      },
+      {
+        "mic": "LK-11B",
+        "cube": "cage_13_top"
+      },
+      {
+        "mic": "LK-12A",
+        "cube": "cage_14_top"
+      },
+      {
+        "mic": "LK-12B",
+        "cube": "cage_15_top"
+      },
+      {
+        "mic": "LK-13A",
+        "cube": "cage_15_bottom"
+      }
+    ]
+  }
+}

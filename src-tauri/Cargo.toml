@@ -1,0 +1,24 @@
+[package]
+name = "mic-map"
+version = "2.0.0"
+description = "Daily map of the colony room: cages, animals and microphones"
+edition = "2021"
+
+[lib]
+name = "mic_map_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+base64 = "0.22"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

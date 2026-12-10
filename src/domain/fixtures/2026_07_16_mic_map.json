@@ -1,0 +1,426 @@
+{
+  "format": "colony-mic-map-bundle",
+  "version": 3,
+  "room": {
+    "name": "4055-2026_07_15",
+    "width_in": 375,
+    "depth_in": 105,
+    "grid_in": 5,
+    "cages": [
+      {
+        "id": "cage_1",
+        "x_in": 0,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_2",
+        "x_in": 60,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_3",
+        "x_in": 30,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_4",
+        "x_in": 60,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_5",
+        "x_in": 90,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_6",
+        "x_in": 120,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_7",
+        "x_in": 150,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_8",
+        "x_in": 180,
+        "y_in": 75,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_9",
+        "x_in": 95,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_10",
+        "x_in": 130,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_12",
+        "x_in": 165,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_13",
+        "x_in": 200,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_14",
+        "x_in": 235,
+        "y_in": 0,
+        "orientation_deg": 0
+      },
+      {
+        "id": "cage_15",
+        "x_in": 270,
+        "y_in": 0,
+        "orientation_deg": 0
+      }
+    ],
+    "doors": [
+      {
+        "id": "door_1",
+        "x_in": 270,
+        "y_in": 75,
+        "orientation_deg": 90
+      },
+      {
+        "id": "door_2",
+        "x_in": 345,
+        "y_in": 0,
+        "orientation_deg": 90
+      },
+      {
+        "id": "door_3",
+        "x_in": 0,
+        "y_in": 0,
+        "orientation_deg": 180
+      }
+    ]
+  },
+  "animal_config": {
+    "name": "2026_07_15",
+    "room": "4055-2026_07_15",
+    "groups": [
+      {
+        "id": "group_1",
+        "type": "pair",
+        "monkeys": [
+          "Abu",
+          "Humbug"
+        ],
+        "cubes": [
+          "cage_1_top"
+        ]
+      },
+      {
+        "id": "group_2",
+        "type": "single",
+        "monkeys": [
+          "Mr. Darcy"
+        ],
+        "cubes": [
+          "cage_3_top"
+        ]
+      },
+      {
+        "id": "group_3",
+        "type": "pair",
+        "monkeys": [
+          "Pringle",
+          "Tournier"
+        ],
+        "cubes": [
+          "cage_1_bottom"
+        ]
+      },
+      {
+        "id": "group_4",
+        "type": "pair",
+        "monkeys": [
+          "Ernie",
+          "Blanche"
+        ],
+        "cubes": [
+          "cage_4_top"
+        ]
+      },
+      {
+        "id": "group_5",
+        "type": "family",
+        "monkeys": [
+          "Cynder",
+          "Ron",
+          "Chiquitita"
+        ],
+        "cubes": [
+          "cage_5_bottom",
+          "cage_5_top"
+        ]
+      },
+      {
+        "id": "group_6",
+        "type": "pair",
+        "monkeys": [
+          "Atticus",
+          "Hermione"
+        ],
+        "cubes": [
+          "cage_6_bottom",
+          "cage_6_top"
+        ]
+      },
+      {
+        "id": "group_7",
+        "type": "pair",
+        "monkeys": [
+          "Eirene",
+          "Praline"
+        ],
+        "cubes": [
+          "cage_7_top"
+        ]
+      },
+      {
+        "id": "group_8",
+        "type": "pair",
+        "monkeys": [
+          "Sherrington",
+          "Marmalade"
+        ],
+        "cubes": [
+          "cage_7_bottom"
+        ]
+      },
+      {
+        "id": "group_9",
+        "type": "pair",
+        "monkeys": [
+          "Marcel",
+          "Inazuma"
+        ],
+        "cubes": [
+          "cage_8_top"
+        ]
+      },
+      {
+        "id": "group_10",
+        "type": "pair",
+        "monkeys": [
+          "Nikki",
+          "RicFlair"
+        ],
+        "cubes": [
+          "cage_8_bottom"
+        ]
+      },
+      {
+        "id": "group_11",
+        "type": "family",
+        "monkeys": [
+          "Dorothy",
+          "Leonardo",
+          "Palaver",
+          "Orochi"
+        ],
+        "cubes": [
+          "cage_2_bottom",
+          "cage_2_top"
+        ]
+      },
+      {
+        "id": "group_12",
+        "type": "family",
+        "monkeys": [
+          "Ginny",
+          "Charmander",
+          "Stewart",
+          "Yareli"
+        ],
+        "cubes": [
+          "cage_9_bottom",
+          "cage_9_top"
+        ]
+      },
+      {
+        "id": "group_13",
+        "type": "pair",
+        "monkeys": [
+          "Elara",
+          "Scooter"
+        ],
+        "cubes": [
+          "cage_10_top"
+        ]
+      },
+      {
+        "id": "group_14",
+        "type": "single",
+        "monkeys": [
+          "Catelyn"
+        ],
+        "cubes": [
+          "cage_13_top"
+        ]
+      },
+      {
+        "id": "group_15",
+        "type": "single",
+        "monkeys": [
+          "Laszlo"
+        ],
+        "cubes": [
+          "cage_10_bottom"
+        ]
+      },
+      {
+        "id": "group_16",
+        "type": "family",
+        "monkeys": [
+          "Leona",
+          "Jessica",
+          "Ritters"
+        ],
+        "cubes": [
+          "cage_12_top"
+        ]
+      },
+      {
+        "id": "group_17",
+        "type": "single",
+        "monkeys": [
+          "Atlas"
+        ],
+        "cubes": [
+          "cage_13_bottom"
+        ]
+      },
+      {
+        "id": "group_18",
+        "type": "single",
+        "monkeys": [
+          "Zeus"
+        ],
+        "cubes": [
+          "cage_14_top"
+        ]
+      },
+      {
+        "id": "group_19",
+        "type": "family",
+        "monkeys": [
+          "Andarna",
+          "Remy",
+          "Artemis",
+          "Dr. Zaius"
+        ],
+        "cubes": [
+          "cage_15_bottom",
+          "cage_15_top"
+        ]
+      }
+    ],
+    "merged_cages": [
+      {
+        "id": "merged_cage_1",
+        "cubes": [
+          "cage_5_bottom",
+          "cage_5_top"
+        ]
+      },
+      {
+        "id": "merged_cage_2",
+        "cubes": [
+          "cage_6_bottom",
+          "cage_6_top"
+        ]
+      },
+      {
+        "id": "merged_cage_3",
+        "cubes": [
+          "cage_2_bottom",
+          "cage_2_top"
+        ]
+      },
+      {
+        "id": "merged_cage_4",
+        "cubes": [
+          "cage_15_bottom",
+          "cage_15_top"
+        ]
+      },
+      {
+        "id": "merged_cage_5",
+        "cubes": [
+          "cage_9_bottom",
+          "cage_9_top"
+        ]
+      }
+    ]
+  },
+  "mic_config": {
+    "name": "2026_07_16",
+    "room": "4055-2026_07_15",
+    "animal_config": "2026_07_15",
+    "assignments": [],
+    "wired_mics": [
+      {
+        "mic": "PB-1",
+        "x_in": 250.44140625,
+        "y_in": 59.337890625,
+        "orientation_deg": 180,
+        "elevation": "top"
+      },
+      {
+        "mic": "PB-4",
+        "x_in": 218.71582031250003,
+        "y_in": 63.3369140625,
+        "orientation_deg": 180,
+        "elevation": "bottom"
+      },
+      {
+        "mic": "PB-3",
+        "x_in": 214.4501953125,
+        "y_in": 59.6044921875,
+        "orientation_deg": 180,
+        "elevation": "top"
+      },
+      {
+        "mic": "REF-1",
+        "x_in": 232.57910156250003,
+        "y_in": 59.33789062500004,
+        "orientation_deg": 0,
+        "elevation": "middle"
+      },
+      {
+        "mic": "PB-2",
+        "x_in": 143.267578125,
+        "y_in": 57.471679687500014,
+        "orientation_deg": 180,
+        "elevation": "bottom"
+      },
+      {
+        "mic": "REF-2",
+        "x_in": 153.39843750000003,
+        "y_in": 56.938476562500014,
+        "orientation_deg": 0,
+        "elevation": "bottom"
+      }
+    ]
+  }
+}
