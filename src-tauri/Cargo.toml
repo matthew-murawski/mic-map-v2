@@ -1,6 +1,6 @@
 [package]
 name = "mic-map"
-version = "2.0.0"
+version = "2.0.1"
 description = "Daily map of the colony room: cages, animals and microphones"
 edition = "2021"
 
