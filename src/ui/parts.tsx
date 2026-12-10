@@ -5,7 +5,7 @@ import * as edits from "../app/edits";
 import type { ImportPlan } from "../app/importLegacy";
 import { formatDayLabel, type Day } from "../domain/day";
 import { roomExtent } from "../domain/layout";
-import { isParabolicMicLabel, type CubeId, type WiredMicElevation, type WiredMicOrientation } from "../domain/model";
+import { isParabolicMicLabel, type CubeId, type MonkeyGroup, type WiredMicElevation, type WiredMicOrientation } from "../domain/model";
 import { Icon } from "./Icon";
 import type { Selection } from "./MapSvg";
 
@@ -192,6 +192,7 @@ export function AnimalCard({
               {spansBoth ? "Split levels" : "Span both levels"}
             </button>
           </div>
+          <JoinRows day={day} group={group} homeCage={cageId} editable={editable} commit={commit} />
         </>
       ) : (
         <button type="button" className="dashed-btn" disabled={!editable} onClick={() => commit(edits.addGroup(day, cube))}>
@@ -199,6 +200,46 @@ export function AnimalCard({
         </button>
       )}
     </aside>
+  );
+}
+
+const cageName = (id: string) => id.replace("_", " ").replace(/^c/, "C");
+
+/** L-shaped groups: reach into the facing half of the cage beside, or let go of it. */
+function JoinRows({ day, group, homeCage, editable, commit }: { day: Day; group: MonkeyGroup; homeCage: string; editable: boolean; commit: (next: Day) => void }) {
+  const options = edits.joinOptions(day, group.id);
+  const joined = group.cubes.filter((c) => !c.startsWith(`${homeCage}_`));
+  if (options.length === 0 && joined.length === 0) return null;
+  return (
+    <div className="join">
+      <div className="join-title">Connected cages</div>
+      {joined.map((cube) => (
+        <div className="join-row" key={cube}>
+          <span>
+            {cageName(cube.replace(/_(top|bottom)$/, ""))} · {cube.endsWith("_top") ? "top" : "bottom"}
+          </span>
+          <button type="button" className="link-btn" disabled={!editable} onClick={() => commit(edits.removeCubeFromGroup(day, group.id, cube))}>
+            Disconnect
+          </button>
+        </div>
+      ))}
+      {options.map((o) => (
+        <button
+          key={o.cube}
+          type="button"
+          className="link-btn accent join-add"
+          disabled={!editable}
+          title={o.occupants.length ? `${o.occupants.join(", ")} will join this group` : undefined}
+          onClick={() => {
+            const next = edits.joinCube(day, group.id, o.cube);
+            if (next) commit(next);
+          }}
+        >
+          + {o.side === "left" ? "←" : "→"} {cageName(o.cageId)} · {o.level}
+          {o.occupants.length ? <span className="muted"> ({o.occupants.join(", ")})</span> : null}
+        </button>
+      ))}
+    </div>
   );
 }
 

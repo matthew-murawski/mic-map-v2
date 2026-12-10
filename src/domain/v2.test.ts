@@ -201,3 +201,49 @@ describe("copy from another day", () => {
     assert.equal(day.mic_config.assignments.length, source.mic_config.assignments.length);
   });
 });
+
+describe("L-shaped groups", () => {
+  function setup() {
+    const day = fixtureDay();
+    const cages = [...day.room.cages].sort((a, b) => a.y_in - b.y_in || a.x_in - b.x_in);
+    const [a, b] = [cages[0], cages[1]];
+    // Make a's two levels one group, and b's top its own group.
+    let d = edits.addGroup({ ...day, animal_config: { ...day.animal_config, groups: [] } }, `${a.id}_top` as never);
+    const gid = d.animal_config.groups[0].id;
+    d = edits.setGroupNames(d, gid, ["Atlas", "Catelyn"]);
+    d = edits.addCubeToGroup(d, gid, `${a.id}_bottom` as never);
+    d = edits.addGroup(d, `${b.id}_top` as never);
+    d = edits.setGroupNames(d, d.animal_config.groups[1].id, ["Zeus"]);
+    return { d, gid, a, b };
+  }
+
+  it("offers the facing halves of the cage beside", () => {
+    const { d, gid, b } = setup();
+    const options = edits.joinOptions(d, gid);
+    assert.ok(options.some((o) => o.cube === `${b.id}_top` && o.side === "right" && o.occupants[0] === "Zeus"));
+    assert.ok(options.some((o) => o.cube === `${b.id}_bottom`));
+  });
+
+  it("joins one half of the next cage, bringing its animals, and draws one bridge", () => {
+    const { d, gid, a, b } = setup();
+    const next = edits.joinCube(d, gid, `${b.id}_top` as never)!;
+    const g = next.animal_config.groups.find((x) => x.id === gid)!;
+    assert.deepEqual([...g.cubes].sort(), [`${a.id}_bottom`, `${a.id}_top`, `${b.id}_top`].sort());
+    assert.deepEqual(g.monkeys, ["Atlas", "Catelyn", "Zeus"]);
+    assert.equal(g.type, "family");
+    assert.equal(next.animal_config.groups.length, 1);
+    const { bridges, cages } = layoutDay(next);
+    assert.equal(bridges.length, 1);
+    const bTop = cages.find((c) => c.cage.id === b.id)!.halves.find((h) => h.level === "top")!;
+    assert.ok(bridges[0].rect.y >= bTop.rect.y && bridges[0].rect.y + bridges[0].rect.h <= bTop.rect.y + bTop.rect.h);
+    // Survives a save and reload.
+    const reloaded = parseMicMapBundle(JSON.parse(serializeDay(next)));
+    assert.ok(reloaded.ok);
+  });
+
+  it("refuses a cube that is not beside the group", () => {
+    const { d, gid } = setup();
+    const far = [...d.room.cages].sort((x, y) => y.x_in - x.x_in)[0];
+    assert.equal(edits.joinCube(d, gid, `${far.id}_top` as never), null);
+  });
+});

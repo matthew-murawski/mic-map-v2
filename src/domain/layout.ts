@@ -1,4 +1,4 @@
-import { CUBE_SIZE_IN, DOOR_SIZE_IN, makeCubeId } from "./geometry";
+import { CUBE_SIZE_IN, DOOR_SIZE_IN, makeCubeId, parseCubeId } from "./geometry";
 import {
   isCubeMicAssignment,
   type Cage,
@@ -60,7 +60,16 @@ export const CHIP_W = 15;
 export const CHIP_H = 5.2;
 const CHIP_GAP = 1.2;
 
-export function layoutDay(day: Day): { cages: CageLayout[]; chips: ChipLayout[]; doors: DoorLayout[] } {
+/** The connection drawn across the gap between two cages when one group spans both (an L-shaped group). */
+export interface BridgeLayout {
+  group: MonkeyGroup;
+  rect: RectIn;
+}
+
+/** Cages beside each other in the same row can be joined; this is the widest gap still counted as "beside". */
+export const MAX_JOIN_GAP_IN = CUBE_SIZE_IN;
+
+export function layoutDay(day: Day): { cages: CageLayout[]; chips: ChipLayout[]; doors: DoorLayout[]; bridges: BridgeLayout[] } {
   const { room, animal_config: animals, mic_config: mics } = day;
   const groupOf = new Map<CubeId, MonkeyGroup>();
   for (const group of animals.groups) for (const cube of group.cubes) groupOf.set(cube, group);
@@ -68,6 +77,36 @@ export function layoutDay(day: Day): { cages: CageLayout[]; chips: ChipLayout[];
   const cages = room.cages.map((cage) => layoutCage(cage, groupOf));
   const halfByCube = new Map<CubeId, HalfLayout>();
   for (const c of cages) for (const h of c.halves) halfByCube.set(h.cube, h);
+
+  const bridges: BridgeLayout[] = [];
+  for (const group of animals.groups) {
+    const halves = group.cubes.map((cube) => halfByCube.get(cube)).filter((h): h is HalfLayout => !!h);
+    const cageIds = [...new Set(halves.map((h) => parseCubeId(h.cube).cage_id))];
+    if (cageIds.length < 2) continue;
+    // Names flow across every half of the group, top to bottom, then left to right.
+    const names = group.monkeys.filter((n) => n.trim() !== "");
+    const ordered = [...halves].sort((a, b) => a.rect.x - b.rect.x || a.rect.y - b.rect.y);
+    const per = Math.ceil(names.length / ordered.length);
+    ordered.forEach((h, i) => (h.label = names.slice(i * per, (i + 1) * per).join(" · ")));
+    // A bridge across each gap between two of the group's cages that sit side by side.
+    const unionOf = (cageId: string) => unionRect(halves.filter((h) => parseCubeId(h.cube).cage_id === cageId).map((h) => h.rect));
+    for (let i = 0; i < cageIds.length; i++) {
+      for (let j = i + 1; j < cageIds.length; j++) {
+        const rectOf = (id: string) => cages.find((c) => c.cage.id === id)!.rect;
+        const [li, ri] = rectOf(cageIds[i]).x <= rectOf(cageIds[j]).x ? [cageIds[i], cageIds[j]] : [cageIds[j], cageIds[i]];
+        const left = unionOf(li);
+        const right = unionOf(ri);
+        const leftCage = rectOf(li);
+        const rightCage = rectOf(ri);
+        const gap = rightCage.x - (leftCage.x + leftCage.w);
+        const y1 = Math.max(left.y, right.y);
+        const y2 = Math.min(left.y + left.h, right.y + right.h);
+        if (gap < 0 || gap > MAX_JOIN_GAP_IN || y2 - y1 <= 0) continue;
+        const inset = Math.min(3, (y2 - y1) / 4);
+        bridges.push({ group, rect: { x: leftCage.x + leftCage.w - 0.6, y: y1 + inset, w: gap + 1.2, h: y2 - y1 - 2 * inset } });
+      }
+    }
+  }
 
   const doors = room.doors.map(layoutDoor);
   const doorById = new Map(doors.map((d) => [d.door.id, d]));
@@ -106,7 +145,37 @@ export function layoutDay(day: Day): { cages: CageLayout[]; chips: ChipLayout[];
     });
   }
 
-  return { cages, chips, doors };
+  return { cages, chips, doors, bridges };
+}
+
+function unionRect(rects: RectIn[]): RectIn {
+  const x = Math.min(...rects.map((r) => r.x));
+  const y = Math.min(...rects.map((r) => r.y));
+  return { x, y, w: Math.max(...rects.map((r) => r.x + r.w)) - x, h: Math.max(...rects.map((r) => r.y + r.h)) - y };
+}
+
+/** The nearest cage on each side of a cage, in the same row, close enough to join. */
+export function sideNeighbors(room: Room, cageId: string): { cage: Cage; side: "left" | "right" }[] {
+  const me = room.cages.find((c) => c.id === cageId);
+  if (!me) return [];
+  const s = CUBE_SIZE_IN;
+  let left: Cage | undefined;
+  let right: Cage | undefined;
+  for (const c of room.cages) {
+    if (c.id === me.id || Math.abs(c.y_in - me.y_in) > 2) continue;
+    const gapRight = c.x_in - (me.x_in + s);
+    const gapLeft = me.x_in - (c.x_in + s);
+    if (gapRight >= 0 && gapRight <= MAX_JOIN_GAP_IN && (!right || c.x_in < right.x_in)) right = c;
+    if (gapLeft >= 0 && gapLeft <= MAX_JOIN_GAP_IN && (!left || c.x_in > left.x_in)) left = c;
+  }
+  return [...(left ? [{ cage: left, side: "left" as const }] : []), ...(right ? [{ cage: right, side: "right" as const }] : [])];
+}
+
+/** The halves of `cage` that touch its edge facing a neighbor on `side` of it. */
+export function facingHalves(cage: Cage, side: "left" | "right"): HalfLayout[] {
+  const layout = layoutCage(cage, new Map());
+  const edge = side === "left" ? cage.x_in : cage.x_in + CUBE_SIZE_IN;
+  return layout.halves.filter((h) => (side === "left" ? h.rect.x === edge : h.rect.x + h.rect.w === edge));
 }
 
 function edgeCenter(rect: RectIn, edge: Edge): { x: number; y: number; axis: "h" | "v" } {
