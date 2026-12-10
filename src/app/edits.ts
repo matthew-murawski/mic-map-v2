@@ -245,3 +245,54 @@ export function setExtent(day: Day, w: number, h: number): Day | null {
 function round1(v: number): number {
   return Math.round(v * 10) / 10;
 }
+
+// ----- copy from another day -----
+
+export type CopyParts = { layout: boolean; animals: boolean; mics: boolean };
+
+/**
+ * Copies the chosen parts of another day onto this one. Animals and mics that point at a cage or door
+ * this day's layout doesn't have are left out; `dropped` counts them so the UI can say so.
+ */
+export function copyFromDay(day: Day, source: Day, parts: CopyParts): { day: Day; dropped: number } {
+  const src = structuredClone(source);
+  const room = parts.layout ? { ...src.room, name: day.room.name } : day.room;
+  const cages = new Set(room.cages.map((c) => c.id));
+  const doors = new Set(room.doors.map((d) => d.id));
+  const cubeExists = (cube: CubeId) => {
+    try {
+      return cages.has(parseCubeId(cube).cage_id);
+    } catch {
+      return false;
+    }
+  };
+  let dropped = 0;
+
+  const groupsIn = parts.animals ? src.animal_config.groups : day.animal_config.groups;
+  const groups: MonkeyGroup[] = [];
+  for (const g of groupsIn) {
+    const cubes = g.cubes.filter(cubeExists);
+    if (cubes.length < g.cubes.length && parts.animals) dropped += g.cubes.length - cubes.length;
+    if (cubes.length > 0) groups.push({ ...g, cubes });
+  }
+  const mergedIn = parts.animals ? src.animal_config.merged_cages ?? [] : day.animal_config.merged_cages ?? [];
+  const merged_cages = mergedIn.map((r) => ({ ...r, cubes: r.cubes.filter(cubeExists) })).filter((r) => r.cubes.length > 0);
+
+  const assignmentsIn = parts.mics ? src.mic_config.assignments : day.mic_config.assignments;
+  const assignments = assignmentsIn.filter((a) => {
+    const ok = isCubeMicAssignment(a) ? cubeExists(a.cube) : doors.has(a.door.door_id);
+    if (!ok && parts.mics) dropped += 1;
+    return ok;
+  });
+  const wired_mics = parts.mics ? src.mic_config.wired_mics : day.mic_config.wired_mics;
+
+  return {
+    dropped,
+    day: {
+      ...day,
+      room,
+      animal_config: { ...day.animal_config, groups, merged_cages },
+      mic_config: { ...day.mic_config, assignments, wired_mics }
+    }
+  };
+}
